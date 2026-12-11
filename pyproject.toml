@@ -1,0 +1,11 @@
+[project]
+name = "pyonir-plugin-ecommerce"
+version = "0.1.0"
+dependencies = [
+    "babel",
+    "squareup",
+    "paypal",
+]
+
+[tool.uv]
+package = false

@@ -1,0 +1,18 @@
+<form action="{{url_for('pyonir_ecommerce.add_to_cart')}}" method="POST" class="product-form">
+    <h1>{{product.name}}</h1>
+    <h4>${{product.price}}</h4>
+
+    <product-variations>
+        <input type="hidden" name="redirect" value="{{request.raw_path}}">
+        <input type="hidden" name="product_id" value="{{product.product_id}}">
+        {% if product.variations %}
+            {% for vtype, variations in product.variations.items() %}
+            <label class="flex flex-col" for="{{vtype}}">{{vtype | title}}
+            {% include 'select-input.html' %}
+            </label>
+            {% endfor %}
+        {% endif %}
+        {% include 'quantity-input.html' %}
+        <button>Add To Cart</button>
+    </product-variations>
+</form>

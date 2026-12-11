@@ -1,0 +1,79 @@
+{% extends 'pages.html' %}
+{% set product = page.product %}
+
+{% block head %}
+{{super()}}
+    <link rel="preload" as="image" href="{{product.images[0]}}" />
+{% endblock %}
+
+{% block content %}
+    <style>
+    nav ul {
+        display: flex;
+        flex-direction: column;
+        max-width: 12rem;
+        gap: 1rem;
+    }
+
+    .product-gallery {
+        display: flex;
+        background: thistle;
+        width: 28rem;
+        gap: 1;
+    }
+
+    section.featured-image {
+        border-radius: .361rem;
+    }
+    #single-product{
+        margin-top: 2rem;
+    }
+    }
+    </style>
+    <div class="flex gap-4 justify-center" id="single-product">
+  <section class="product-gallery">
+    <aside class="thumbnails">
+      <nav aria-label="Product image thumbnails">
+        <ul>
+          <li>
+            <button aria-label="View front soap image">
+              <img src="http://localhost:5000/public/images/ritualtrio.jpg" alt="Front view of Pacha Soap Co bar">
+            </button>
+          </li>
+          <li>
+            <button aria-label="View person holding soap image">
+              <img src="http://localhost:5000/public/images/ritualtrio.jpg" alt="Person holding Pacha Soap Co bar">
+            </button>
+          </li>
+          <li>
+            <button aria-label="View soap on towel image" class="active">
+              <img src="http://localhost:5000/public/images/ritualtrio.jpg" alt="Soap bar resting on towel and wooden soap dish">
+            </button>
+          </li>
+          <li>
+            <button aria-label="View soap pair image">
+              <img src="http://localhost:5000/public/images/ritualtrio.jpg" alt="Two Pacha Soap Co bars on a light surface">
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+
+    <section class="featured-image">
+      <picture>
+{#        <source type="image/webp" srcset="https://pachasoap.com/cdn/shop/files/Core_BarSoap_Santal_Amber_Shadow_1F.webp" />#}
+{#        <source type="image/png" srcset="http://localhost:5000/public/images/ritualtrio.jpg" />#}
+        <img src="http://localhost:5000/public/images/ritualtrio.jpg"
+             alt="Close-up of Pacha Soap Co bar on wooden soap dish and towel"
+             loading="lazy" />
+      </picture>
+    </section>
+  </section>
+<section class="product-info">
+
+    {% include "partials/product-info.html" %}
+</section>
+
+    </div>
+
+{% endblock %}
