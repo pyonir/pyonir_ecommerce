@@ -1,7 +1,5 @@
+<product-button>
 <form action="{{url_for('pyonir_ecommerce.add_to_cart')}}" method="POST" class="product-form">
-    <h1>{{product.name}}</h1>
-    <h4>${{product.price}}</h4>
-
     <product-variations>
         <input type="hidden" name="redirect" value="{{request.raw_path}}">
         <input type="hidden" name="product_id" value="{{product.product_id}}">
@@ -12,7 +10,10 @@
             </label>
             {% endfor %}
         {% endif %}
-        {% include 'quantity-input.html' %}
-        <button>Add To Cart</button>
+{#        {% include 'quantity-input.html' %}#}
+        <button
+                class="py-2 px-3 w-full inline-flex justify-center items-center gap-x-2 text-sm font-medium text-nowrap rounded-xl border border-transparent bg-pale-green text-black focus:outline-hidden transition disabled:opacity-50 disabled:pointer-events-none"
+        >{{ button_text or 'Add to Cart'}}</button>
     </product-variations>
 </form>
+</product-button>

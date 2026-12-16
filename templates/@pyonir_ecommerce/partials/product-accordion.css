@@ -1,0 +1,159 @@
+
+
+/* Product Accordion */
+
+product-accordion {
+    display: block;
+    width: 100%;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #1e293b;
+}
+
+/* Accordion Item */
+
+product-accordion .accordion-item {
+    display: block;
+    border-bottom: 2px solid #e2e5eb;
+}
+
+/* Accordion Header */
+
+product-accordion .accordion-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    width: 100%;
+    padding: 1em 0;
+    cursor: pointer;
+    list-style: none;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #1e293b;
+    user-select: none;
+}
+
+/* Remove default summary arrow */
+
+product-accordion .accordion-title::-webkit-details-marker {
+    display: none;
+}
+
+product-accordion .accordion-title::marker {
+    content: "";
+}
+
+/* Chevron Icon */
+
+product-accordion .accordion-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    transition: transform 0.25s ease;
+}
+
+/* Rotate when expanded */
+
+product-accordion details[open] .accordion-icon {
+    transform: rotate(180deg);
+}
+
+/* Accordion Body */
+
+product-accordion .accordion-content {
+    padding: 0 0 38px;
+    color: #697386;
+    /* font-size: 27px; */
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+/* Description paragraph */
+
+product-accordion .accordion-content p {
+    margin: 0 0 36px;
+}
+
+/* Bullet list */
+
+product-accordion .accordion-content ul {
+    margin: 0;
+    padding-left: 50px;
+    list-style-type: disc;
+}
+
+product-accordion .accordion-content li {
+    padding-left: 2px;
+    margin-bottom: 8px;
+}
+
+product-accordion .accordion-content li::marker {
+    color: #1e293b;
+    font-size: 0.8em;
+}
+
+product-accordion .accordion-content li:last-child {
+    margin-bottom: 0;
+}
+
+/* Keyboard Accessibility */
+
+product-accordion .accordion-title:focus-visible {
+    outline: 2px solid #0099ba;
+    outline-offset: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 992px) {
+    product-accordion .accordion-title {
+        padding: 28px 0;
+        font-size: 24px;
+    }
+
+    product-accordion .accordion-content {
+        font-size: 21px;
+        padding-bottom: 30px;
+    }
+
+    product-accordion .accordion-content p {
+        margin-bottom: 24px;
+    }
+
+    product-accordion .accordion-content ul {
+        padding-left: 32px;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    product-accordion .accordion-title {
+        padding: 22px 0;
+        font-size: 19px;
+    }
+
+    product-accordion .accordion-icon {
+        width: 20px;
+        height: 20px;
+    }
+
+    product-accordion .accordion-content {
+        padding-bottom: 24px;
+        font-size: 16px;
+        line-height: 1.6;
+    }
+
+    product-accordion .accordion-content p {
+        margin-bottom: 20px;
+    }
+
+    product-accordion .accordion-content ul {
+        padding-left: 24px;
+    }
+
+    product-accordion .accordion-content li {
+        margin-bottom: 8px;
+    }
+}

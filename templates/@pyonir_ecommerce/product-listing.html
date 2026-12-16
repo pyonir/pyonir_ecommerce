@@ -1,0 +1,26 @@
+{% extends 'layout.html' %}
+{% set products = page.entries %}
+{% set show_product_image = True %}
+
+{% block content %} plugin
+    <style>
+  {% include '@pyonir_ecommerce/partials/product-excerpt.css' %}
+  {{  include_once('@pyonir_ecommerce/partials/product-actions.css') }}
+    </style>
+
+<section class="max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-24 mx-auto">
+    <div class="mb-6 sm:mb-10 max-w-2xl text-center mx-auto">
+    <h1 class="font-medium text-black text-3xl sm:text-4xl">
+      New this season
+    </h1>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
+    {% for product in products %}
+        {% set button_text = "View Info" %}
+        {% include '@pyonir_ecommerce/partials/product-preview.html' %}
+    {% else %}
+        no entries
+    {% endfor %}
+    </div>
+</section>
+{% endblock %}

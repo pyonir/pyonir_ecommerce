@@ -9,3 +9,7 @@ dependencies = [
 
 [tool.uv]
 package = false
+
+[tool.setuptools]
+packages = ["pyonir_ecommerce"]
+package-dir = { "pyonir_ecommerce" = "src" }

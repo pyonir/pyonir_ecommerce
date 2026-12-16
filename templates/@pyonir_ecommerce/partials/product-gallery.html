@@ -1,0 +1,72 @@
+{% set images = product.images or ["http://localhost:5000/public/images/ritualtrio.jpg",
+"http://localhost:5000/public/images/gold-soap-in-hand.jpg",
+"http://localhost:5000/public/images/pink-soap-in-hand.jpg",
+"http://localhost:5000/public/images/lemon-soaps.jpg"] %}
+
+<section class="product-gallery">
+    <aside class="thumbnails">
+      <nav aria-label="Product image thumbnails">
+          {% for image in images %}
+            <button aria-label="View front soap image" onclick="enlargeImage(event)">
+              <img src="{{ image }}" alt="Front view of Pacha Soap Co bar">
+            </button>
+          {% endfor %}
+      </nav>
+    </aside>
+
+    <section class="featured-image">
+      <picture>
+    {#        <source type="image/webp" srcset="" />#}
+    {#        <source type="image/png" srcset="" />#}
+        <img src="{{ product.image }}"
+             id="featured-image"
+             alt="{{ product.name }} closeup"
+             loading="lazy" />
+      </picture>
+    </section>
+</section>
+<script>
+    const mainImage = document.getElementById('featured-image');
+    function enlargeImage({target}){
+        mainImage.src = target.src;
+    }
+</script>
+<style>
+.product-gallery {
+    display: flex;
+    width: 38rem;
+    height: 38rem;
+    gap: 1rem;
+}
+.thumbnails nav {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+.thumbnails nav button {
+    width: 100px;
+    height: 100px;
+    overflow: hidden;
+    border-radius: 1rem;
+    position: relative;
+}
+.thumbnails nav button > img {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 100%;
+}
+.featured-image {
+    border-radius: .361rem;
+    position: relative;
+    width: 38rem;
+}
+.featured-image picture img {
+    position: absolute;
+    object-fit: cover;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+</style>

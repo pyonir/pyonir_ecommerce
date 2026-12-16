@@ -1,0 +1,48 @@
+
+<!-- Input Number -->
+<div class="number-input">
+  <div class="number-input__wrapper">
+    <button onclick="event.preventDefault(); pqty.value = Number(pqty.value)-1;" type="button" class="number-input__button" aria-label="Decrease">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7h8"></path>
+      </svg>
+    </button>
+
+    <input id="pqty" name="quantity" value="1" min="1" type="number" class="number-input__field" value="0" aria-roledescription="Number field">
+
+    <button onclick="event.preventDefault(); pqty.value = Number(pqty.value)+1;" type="button" class="number-input__button" aria-label="Increase">
+      <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 7h8"></path>
+        <path d="M7 3v8"></path>
+      </svg>
+    </button>
+  </div>
+</div>
+
+<style>
+
+
+/* Dark mode * /
+@media (prefers-color-scheme: dark) {
+  .number-input {
+    background-color: #171717;
+    border-color: #374151;
+  }
+
+  .number-input__button {
+    background-color: #171717;
+    border-color: #374151;
+    color: #f9fafb;
+  }
+
+  .number-input__button:hover,
+  .number-input__button:focus {
+    background-color: #262626;
+  }
+
+  .number-input__field {
+    color: #f9fafb;
+  }
+}
+/**/
+</style>

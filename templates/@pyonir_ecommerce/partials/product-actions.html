@@ -1,0 +1,37 @@
+<product-actions>
+    <div class="stock-status">
+        <svg viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="1.8"
+             stroke-linecap="round" stroke-linejoin="round"
+             aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+        </svg>
+        <span>Low in stock</span>
+    </div>
+
+    <form action="{{url_for('pyonir_ecommerce.add_to_cart')}}" method="post">
+        {{ request.csrf_token('html') }}
+        <input type="hidden" name="product_id" value="{{product.product_id}}">
+        <input type="hidden" name="next" value="{{request.url}}">
+        {% if product.variations %}
+            {% for vtype, variations in product.variations.items() %}
+                <variation class="variation">
+                    <label class="flex flex-col" for="{{vtype}}">{{vtype | title}}
+                    <select name="attributes.{{ vtype }}[]" id="{{vtype}}" aria-label="{{ vtype | title }}">
+                        {% for opt in variations %}
+                        <option value="{{ opt.name }}">{{ opt.name }}</option>
+                        {% endfor %}
+                    </select>
+                    </label>
+                </variation>
+            {% endfor %}
+        {% endif %}
+        <div class="product-action-buttons">
+            {% include '@pyonir_ecommerce/partials/quantity-input.html' %}
+            <button type="submit" class="add-to-cart">
+                Add to cart
+            </button>
+        </div>
+    </form>
+</product-actions>

@@ -1,0 +1,38 @@
+<product-card class="cart-product">
+
+    <product-image class="cart-product-image">
+        <a href="{{url_for('pyonir_ecommerce')}}/{{product.product_id}}">
+            <img
+                src="{{ product.image }}"
+                alt="{{ product.name }}"
+            >
+        </a>
+
+        <button class="favorite-button" type="button" aria-label="Add to favorites">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+        </button>
+    </product-image>
+
+    <div class="cart-product-content">
+
+        <product-header>
+            <h3 class="product-title">
+                <a href="{{url_for('pyonir_ecommerce')}}/{{product.product_id}}">{{ product.name }}</a>
+            </h3>
+        </product-header>
+
+        <product-body>
+            <p class="product-price">${{ product.price }}</p>
+
+        </product-body>
+        <product-footer>
+            {% include '@pyonir_ecommerce/partials/product-actions.html' %}
+        </product-footer>
+
+    </div>
+
+</product-card>

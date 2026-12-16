@@ -1,0 +1,143 @@
+{% extends 'layout.html' %}
+{% set product = page.product %}
+
+{% block head %}
+{{super()}}
+<link rel="preload" as="image" href="{{product.images[0]}}" />
+{% endblock %}
+
+{% block content %}
+
+<product-card class="product-detail">
+
+    <product-gallery>
+        <product-preview>
+            <img src="{{product.image}}" alt="{{ product.name }}" id="featured-image">
+        </product-preview>
+
+        <product-thumbnails>
+            {% for image in product.images %}
+                <img src="{{ image }}" alt="Side view" onclick="enlargeImage(event)">
+            {% endfor %}
+        </product-thumbnails>
+        <script>
+            const mainImage = document.getElementById('featured-image');
+            function enlargeImage({target}){
+                mainImage.src = target.src;
+            }
+        </script>
+    </product-gallery>
+
+    <product-info>
+        <div class="product-category">
+            {{ product.category }}
+        </div>
+
+        <h1 class="product-name">
+            {{ product.name }}
+        </h1>
+
+        <p class="product-price">
+            ${{ product.price }}
+        </p>
+
+        <div class="product-reviews">
+            <div class="review-rating">
+                <span class="stars" aria-label="4.5 out of 5 stars">
+                    ★★★★<span class="half-star">★</span>
+                </span>
+                <span class="review-count">(99)</span>
+            </div>
+
+            <p class="review-note">
+                Includes reviewers who received this item for free
+            </p>
+            {% include '@pyonir_ecommerce/partials/product-actions.html' %}
+
+        </div>
+
+
+<product-accordion>
+
+    <!-- Description -->
+    <details class="accordion-item" open>
+        <summary class="accordion-title">
+            <span>Description</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </summary>
+
+        <div class="accordion-content">
+            <p>
+                {{ product.description }}
+            </p>
+        </div>
+    </details>
+
+    <!-- Size and Fit -->
+    <details class="accordion-item">
+        <summary class="accordion-title">
+            <span>Size and Fit</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </summary>
+
+        <div class="accordion-content">
+            <p>
+                Find your perfect fit with our size guide.
+                Select the size that feels most comfortable
+                for your feet.
+            </p>
+        </div>
+    </details>
+
+    <!-- Shipping and Returns -->
+    <details class="accordion-item">
+        <summary class="accordion-title">
+            <span>Shipping and Returns</span>
+            <svg class="accordion-icon" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor"
+                 stroke-width="2.5"
+                 stroke-linecap="round"
+                 stroke-linejoin="round"
+                 aria-hidden="true">
+                <path d="m6 9 6 6 6-6"/>
+            </svg>
+        </summary>
+
+        <div class="accordion-content">
+            <p>
+                Shipping options and delivery estimates
+                are provided at checkout.
+            </p>
+        </div>
+    </details>
+    <style>
+        {% include '@pyonir_ecommerce/partials/product-accordion.css' %}
+    </style>
+</product-accordion>
+
+    </product-info>
+
+</product-card>
+
+<style>
+{% include '@pyonir_ecommerce/partials/product-page.css' %}
+</style>
+<style>
+{% include '@pyonir_ecommerce/partials/product-actions.css' %}
+</style>
+
+{% endblock %}

@@ -8,10 +8,10 @@ class PyonirEcommerce(PyonirPlugin[AppCoT]):
 
     def __init__(self, app: AppCoT):
         super().__init__(app)
-        from .backend.filters.babelmoney import babelmoney
-        from .backend.product_service import ProductService
-        from .backend.cart_service import CartService
-        # from .backend.order_service import OrderService
+        from .jinja_filters.babelmoney import babelmoney
+        from .services.product_service import ProductService
+        from .services.cart_service import CartService
+        # from .services.order_service import OrderService
 
         self._name = 'pyonir_ecommerce'
         self._endpoint = '/shop'

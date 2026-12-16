@@ -1,0 +1,464 @@
+{% set subtotal_description = "Shipping, taxes and discounts are calculated at checkout." %}
+<!-- Cart Sidebar -->
+<aside id="cart-popover" class="cart-sidebar" popover>
+
+  <!-- Header -->
+  <div class="cart-header">
+    <p class="cart-title"><a href="{{ url_for('pyonir_ecommerce') }}">My Cart ({{ cart_items | length or 0 }})</a></p>
+
+    <button class="cart-close-btn" aria-label="Close cart"
+          popovertarget="cart-popover"
+      popovertargetaction="hide">
+      <svg
+        class="cart-close-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke-width="1.5"
+        stroke="currentColor"
+      >
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          d="M6 18 18 6M6 6l12 12"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Body -->
+  <div class="cart-body">
+
+    <!-- Items -->
+    <ul class="cart-items">
+
+      <!-- Item -->
+        {% for cart_item in cart_items %}
+          <li class="cart-item">
+              <form action="/api/shop/cart/remove_item?product_id={{ cart_item.product_id }}&next={{ request.url }}" method="post">
+                <button class="cart-remove-btn" aria-label="Remove item">×</button>
+              </form>
+
+            <div class="cart-item-left">
+
+              <div class="cart-image-wrapper">
+                <img
+                  class="cart-image"
+                  src="{{ cart_item.image }}"
+                  alt="{{ cart_item.image }}"
+                >
+              </div>
+
+
+              <div class="cart-info">
+                <h3 class="cart-item-title">
+                 {{ cart_item.name }}
+                </h3>
+
+                <p class="cart-item-variant">
+                    {% for attribute in cart_item.attributes %}
+                    	{{ attribute.variant_type }} / {{ attribute.name }}
+                    {% endfor %}
+                </p>
+              </div>
+
+            </div>
+
+            <div class="cart-item-right">
+
+              <p class="cart-price">${{ cart_item.price }}<span>USD</span></p>
+
+              <div class="cart-quantity">
+                <button class="qty-btn">−</button>
+                <span class="qty-value">{{ cart_item.quantity }}</span>
+                <button class="qty-btn">+</button>
+              </div>
+
+            </div>
+
+          </li>
+        {% endfor %}
+
+
+    </ul>
+
+    <!-- Summary -->
+    <div class="cart-summary">
+
+        <div class="summary-row"><p>{{ subtotal_description }}</p></div>
+
+
+{#      <div class="summary-row total">#}
+{#        <span>Total</span>#}
+{#        <span>$55.00 USD</span>#}
+{#      </div>#}
+
+    </div>
+
+    <!-- Checkout -->
+    <button class="checkout-btn">
+      Proceed to Checkout
+    </button>
+
+  </div>
+
+</aside>
+
+<style>
+:root {
+  --bg: rgba(255, 255, 255, 0.8);
+  --text: #111827;
+
+  --border: #e5e7eb;
+  --border-dark: #d4d4d4;
+
+  --muted: #737373;
+
+  --hover: #f5f5f5;
+
+  --primary: #2563eb;
+  --primary-hover: #1d4ed8;
+
+  --danger: #737373;
+
+  --radius: 1rem;
+  --sm-text: 0.775rem;
+}
+
+/* Sidebar */
+
+.cart-sidebar {
+  position: fixed;
+    z-index: 99;
+  inset: 0 0 0 auto;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  max-width: 390px;
+  height: 100vh;
+
+  padding: 1.5rem;
+
+  background: var(--bg);
+  backdrop-filter: blur(20px);
+
+  border-left: 1px solid var(--border);
+
+  color: var(--text);
+  transform: translateX(100%);
+  opacity: 0;
+
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+
+.cart-sidebar[popover] {
+  margin: 0;
+  {#inset: unset;#}
+}
+
+
+.cart-sidebar:popover-open {
+  transform: translateX(0);
+  opacity: 1;
+}
+/* Header */
+
+.cart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin-bottom: 1rem;
+}
+
+.cart-title {
+  margin: 0;
+
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.cart-close-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.15s ease;
+}
+
+.cart-close-btn:hover {
+  background: var(--hover);
+}
+
+.cart-close-btn:active {
+  transform: scale(0.96);
+}
+
+.cart-close-icon {
+  width: 24px;
+  height: 24px;
+
+  transition: transform 0.2s ease;
+}
+
+.cart-close-btn:hover .cart-close-icon {
+  transform: scale(1.1);
+}
+
+/* Body */
+
+.cart-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  flex: 1;
+
+  overflow: hidden;
+}
+
+/* Items */
+
+.cart-items {
+  flex: 1;
+
+  margin: 0;
+  padding: 0.25rem 0 1rem;
+
+  overflow-y: auto;
+
+  list-style: none;
+}
+
+.cart-item {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  gap: 1rem;
+
+  padding: 1rem 0.25rem;
+
+  border-bottom: 1px solid var(--border-dark);
+}
+
+/* Remove */
+
+.cart-remove-btn {
+  position: absolute;
+  top: 0.25rem;
+  left: 0rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--danger);
+  color: white;
+
+  cursor: pointer;
+}
+
+/* Left */
+
+.cart-item-left {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.cart-image-wrapper {
+  width: 64px;
+  height: 64px;
+
+  overflow: hidden;
+
+  border: 1px solid var(--border-dark);
+  border-radius: 0.75rem;
+
+  background: #f3f4f6;
+
+  flex-shrink: 0;
+}
+
+.cart-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.cart-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.cart-item-title {
+  margin: 0;
+
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.cart-item-variant {
+  margin: 0.25rem 0 0;
+
+  font-size: var(--sm-text);
+  color: var(--muted);
+}
+
+/* Right */
+
+.cart-item-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  min-height: 64px;
+}
+
+.cart-price {
+  margin: 0;
+
+  text-align: right;
+  font-size: 0.875rem;
+}
+
+.cart-price span {
+  margin-left: 0.25rem;
+}
+
+/* Quantity */
+
+.cart-quantity {
+  display: flex;
+  align-items: center;
+
+  margin-left: auto;
+
+  border: 1px solid var(--border);
+  border-radius: 999px;
+
+  overflow: hidden;
+}
+
+.qty-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  border: 0;
+  background: transparent;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.qty-btn:hover {
+  background: var(--hover);
+}
+
+.qty-value {
+  width: 24px;
+
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* Summary */
+
+.cart-summary {
+  padding: 1rem 0;
+
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0.75rem 0;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.summary-row.total {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+/* Checkout */
+
+.checkout-btn {
+  width: 100%;
+
+  padding: 0.9rem 1rem;
+
+  border: 0;
+  border-radius: 999px;
+
+  background: var(--primary);
+  color: white;
+
+  font-size: 0.95rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    opacity 0.2s ease,
+    transform 0.15s ease;
+}
+
+.checkout-btn:hover {
+  background: var(--primary-hover);
+}
+
+.checkout-btn:active {
+  transform: scale(0.99);
+}
+
+
+/* Backdrop */
+
+.cart-sidebar::backdrop {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+
+</style>
