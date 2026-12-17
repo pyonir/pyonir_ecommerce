@@ -1,12 +1,12 @@
 from pathlib import Path
 
 from pyonir import PyonirASGIRequest, PyonirPlugin
-from pyonir.types.common import AppCoT
+from pyonir.types.common import PyonirT
 
 
-class PyonirEcommerce(PyonirPlugin[AppCoT]):
+class PyonirEcommerce(PyonirPlugin[PyonirT]):
 
-    def __init__(self, app: AppCoT):
+    def __init__(self, app: PyonirT):
         super().__init__(app)
         from .jinja_filters.babelmoney import babelmoney
         from .services.product_service import ProductService
@@ -15,6 +15,7 @@ class PyonirEcommerce(PyonirPlugin[AppCoT]):
 
         self._name = 'pyonir_ecommerce'
         self._endpoint = '/shop'
+        self._scope = f'@{self.name}'
         self._plugin_dirpath = app.plugins_dirpath / Path(__file__).parent.name
 
         # Setup services
@@ -26,6 +27,14 @@ class PyonirEcommerce(PyonirPlugin[AppCoT]):
         # Setup templates
         app.template_environment.load_template_path(self.templates_dirpath)
         app.template_environment.add_filter(babelmoney)
+        app.server.add_url_for(self.name, self.endpoint)
+        app.server.add_route(self.cartService.add_to_cart,
+                                         name=f"{self.name}.add_to_cart",
+                                         path=f"/api{self.endpoint}/cart/add_to_cart",
+                                         methods=['POST'])
+        app.server.add_route(self.cartService.view_cart, f"{self.endpoint}/cart", name=f"{self.name}.cart",)
+        app.server.add_route(self.productService.list_products, path=f"{self.endpoint}/products", name=f"{self.name}.products",)
+
         self.__post_init__()
 
     @property
